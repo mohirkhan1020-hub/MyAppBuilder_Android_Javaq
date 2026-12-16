@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <EditText android:id="@+id/et_gh_repo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="GitHub Repo URL" android:text="https://github.com/user/AndroidJavaApp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+        <EditText android:id="@+id/et_gh_branch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Branch" android:text="main" />
+        <Spinner android:id="@+id/sp_gh_lang" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+    </LinearLayout>
+    <EditText android:id="@+id/et_gh_token" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="GitHub Personal Access Token (optional)" android:inputType="textPassword" />
+
+    <EditText
+        android:id="@+id/et_gradle_snippet"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/code_bg"
+        android:gravity="top|start"
+        android:padding="10dp"
+        android:text="android {\n  compileSdk 34\n  defaultConfig { minSdk 24; targetSdk 34 }\n}"
+        android:textColor="@color/code_text"
+        android:textSize="12sp"
+        android:typeface="monospace" />
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btn_gh_start" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Start Cloud Build (WorkManager)" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_gh_logs" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="8dp" android:layout_weight="1" />
+</LinearLayout>
